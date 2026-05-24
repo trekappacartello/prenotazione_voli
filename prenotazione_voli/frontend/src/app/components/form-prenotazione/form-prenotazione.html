@@ -1,0 +1,52 @@
+<a [routerLink]="['/voli', volo?.id_volo]" class="btn btn-outline-dark btn-sm mb-4">
+  ← Torna al volo
+</a>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h4 class="fw-bold mb-4">Prenota il volo</h4>
+
+        <!-- RIEPILOGO VOLO -->
+        <div *ngIf="volo" class="alert alert-light border d-flex align-items-center gap-3 mb-4">
+          <span class="fs-5 fw-bold">{{ volo.iata_partenza }} → {{ volo.iata_arrivo }}</span>
+          <span class="text-muted small">
+            {{ volo.data_partenza | date:'dd/MM/yyyy HH:mm' }} ·
+            {{ volo.compagnia }} ·
+            <strong class="text-success">€{{ volo.prezzo }}</strong>
+          </span>
+        </div>
+
+        <!-- FEEDBACK -->
+        <div *ngIf="successo" class="alert alert-success fw-semibold">
+          ✅ Prenotazione effettuata! Reindirizzamento in corso...
+        </div>
+        <div *ngIf="errore" class="alert alert-danger">{{ errore }}</div>
+
+        <!-- FORM -->
+        <div *ngIf="!successo">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nome *</label>
+            <input class="form-control" [(ngModel)]="nome" placeholder="Mario" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Cognome *</label>
+            <input class="form-control" [(ngModel)]="cognome" placeholder="Rossi" />
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Email *</label>
+            <input type="email" class="form-control" [(ngModel)]="email"
+                   placeholder="mario.rossi@email.it" />
+          </div>
+          <button class="btn btn-dark w-100 py-2 fw-bold"
+                  (click)="prenota()" [disabled]="invio">
+            <span *ngIf="invio" class="spinner-border spinner-border-sm me-2"></span>
+            {{ invio ? 'Invio in corso...' : 'Conferma Prenotazione' }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

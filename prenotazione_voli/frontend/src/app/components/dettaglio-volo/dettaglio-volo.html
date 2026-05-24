@@ -1,0 +1,96 @@
+<a routerLink="/voli" class="btn btn-outline-dark btn-sm mb-4">← Torna ai voli</a>
+
+<div *ngIf="caricamento" class="text-center text-muted py-4">
+  <div class="spinner-border spinner-border-sm me-2"></div> Caricamento...
+</div>
+<div *ngIf="errore" class="alert alert-danger">{{ errore }}</div>
+
+<div *ngIf="volo" class="card shadow mb-4">
+  <div class="card-body">
+
+    <!-- ROTTA -->
+    <div class="row text-center mb-4 pb-3 border-bottom">
+      <div class="col">
+        <div class="display-5 fw-bold">{{ volo.iata_partenza }}</div>
+        <div class="text-muted">{{ volo.citta_partenza }}</div>
+        <small class="text-secondary">{{ volo.nome_aeroporto_partenza }}</small>
+      </div>
+      <div class="col-auto align-self-center fs-2">✈️</div>
+      <div class="col">
+        <div class="display-5 fw-bold">{{ volo.iata_arrivo }}</div>
+        <div class="text-muted">{{ volo.citta_arrivo }}</div>
+        <small class="text-secondary">{{ volo.nome_aeroporto_arrivo }}</small>
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-4">
+        <div class="text-uppercase text-muted small">Compagnia</div>
+        <div class="fw-semibold">{{ volo.compagnia }}</div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="text-uppercase text-muted small">Codice volo</div>
+        <div class="fw-semibold">{{ volo.codice_volo }}</div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="text-uppercase text-muted small">Partenza</div>
+        <div class="fw-semibold">{{ volo.data_partenza | date:'dd/MM/yyyy HH:mm' }}</div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="text-uppercase text-muted small">Arrivo</div>
+        <div class="fw-semibold">{{ volo.data_arrivo | date:'dd/MM/yyyy HH:mm' }}</div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="text-uppercase text-muted small">Posti disponibili</div>
+        <div class="fw-semibold"
+          [class.text-danger]="volo.posti_disponibili < 10"
+          [class.text-success]="volo.posti_disponibili >= 10">
+          {{ volo.posti_disponibili }}
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <div class="text-uppercase text-muted small">Prezzo</div>
+        <div class="fw-bold fs-5 text-success">€{{ volo.prezzo }}</div>
+      </div>
+    </div>
+
+    <a [routerLink]="['/voli', volo.id_volo, 'prenota']" class="btn btn-dark btn-lg">
+      Prenota questo volo
+    </a>
+
+  </div>
+</div>
+
+<!-- PRENOTAZIONI ESISTENTI -->
+<div *ngIf="prenotazioni.length > 0">
+  <h5 class="mb-3">Prenotazioni esistenti ({{ prenotazioni.length }})</h5>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover bg-white shadow-sm rounded">
+      <thead class="table-dark">
+        <tr>
+          <th>Nome</th>
+          <th>Cognome</th>
+          <th>Email</th>
+          <th>Stato</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of prenotazioni">
+          <td>{{ p.nome_passeggero }}</td>
+          <td>{{ p.cognome_passeggero }}</td>
+          <td>{{ p.email }}</td>
+          <td>
+            <span class="badge"
+              [class.bg-success]="p.stato === 'confermata'"
+              [class.bg-warning]="p.stato === 'in_attesa'"
+              [class.bg-danger]="p.stato === 'annullata'"
+              [class.text-dark]="p.stato === 'in_attesa'">
+              {{ p.stato }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
