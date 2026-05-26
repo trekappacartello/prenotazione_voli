@@ -10,7 +10,7 @@ import { Aeroporto } from '../models/aeroporto.model';
 export class ApiService {
 
   // ← cambia solo qui quando cambia l'URL del backend
-  private BASE_URL = 'https://silver-space-system-q77ww9xprqw5c9xg7-5000.app.github.dev/api';
+    private BASE_URL = 'https://probable-goggles-r4pqqvqg577whrv7-5000.app.github.dev/api';
 
   constructor(private http: HttpClient) {}
 
